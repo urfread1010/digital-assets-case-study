@@ -4,7 +4,7 @@
 
 它不是待办软件，也不建数据库或索引服务。只做两件事：**可复算的取样**，和**有验收的减法**。价值判据由人定一次之后照着跑，规则边盘边定、不预先设计。
 
-> 状态：**私有**。本机实测脚本尚未全部上推；公开前需先脱敏（见末尾）。
+> 状态：**私有仓只留含个人路径的实测脚本**。通用核心已脱敏参数化，公开在配套案例仓的 `scripts/`（`cloud_verify.py` / `git_push_stage.py` / `cleanup.py`）与 `everything-speedup.md`。
 
 ## 一句话方法
 
@@ -58,10 +58,13 @@ python sweep.py trash "C:\path\a" --yes          # 分批送系统回收站（�
 2. 上云一律用本地 `git fetch --depth=1` + 覆盖写文件 + `git push`，**不要用 `gh api` 传文件内容**——`git/trees` 与 `contents` 会把已 base64 的 `content` 再编码一层，产生看似成功、实为乱码的 blob。核验文本时要允许 CRLF→LF 归一。
 3. Windows 长路径写文件需 `\\?\` 前缀，git 需 `core.longpaths true`。
 
-## 公开前检查
+## 公开边界
 
-本目录的实测脚本含个人用户名、代码托管账号、工作区 UUID 与绝对路径，公开前须：
+本目录的实测脚本含个人用户名、代码托管账号、工作区 UUID 与绝对路径，**留在私有仓不外发**。公开的是脱敏后的通用版：
 
-- [ ] 把所有 `<用户目录>\...`、`<账号>/...`、侧边栏 UUID 改为命令行参数或环境变量；
-- [ ] 确认无 token / 凭据（当前扫描无明文凭据）；
-- [ ] 只公开 `sweep.py` 这类通用工具与脱敏后的 README、案例复盘，个人裁决脚本与本人索引留在私有仓。
+- `sweep.py` + 脱敏 `README.md`（本仓已公开）；
+- 配套案例仓的 `scripts/cloud_verify.py`、`scripts/git_push_stage.py`、`scripts/cleanup.py`（把实测脚本里的 SHA 核验、本地 git 覆盖上云、分批回收站三件事改为命令行参数，零个人路径）；
+- `everything-speedup.md`（`es.exe` 提速与 Git Bash 参数坑）；
+- 两份脱敏案例复盘。
+
+扫描确认上述公开文件无 token、无明文凭据、无个人路径。
