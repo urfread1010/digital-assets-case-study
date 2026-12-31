@@ -19,7 +19,7 @@ SKIP = {'.git', '__pycache__', '.idea', '.vscode', '.pytest_cache'}
 
 
 def git_sha(data):
-    return hashlib.sha1(b'blob %d\0' % len(data) + b).hexdigest()
+    return hashlib.sha1(b'blob %d\0' % len(data) + data).hexdigest()
 
 
 def long_path(p):
